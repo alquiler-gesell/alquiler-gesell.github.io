@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alquileres Gesell</title>
 <meta name="claude:search" content="Página de alquiler temporario de dos casas en Villa Gesell, para 7 y 5 personas, a dos cuadras de la playa. Portada ilustrada con mar, médanos y pinos, mosaico de fotos con marca de agua que se agrandan al tocarlas, comodidades y un calendario de todo el año para elegir llegada y salida, como en Airbnb.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -55,7 +60,7 @@ h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:700;line-height:
 .am b{display:block}.am small{color:var(--soft);font-size:14px}
 .book{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:30px;align-items:start}
 .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px 28px;max-height:700px;overflow-y:auto;padding:4px 8px 4px 2px}
-.month h3{font-size:17px;margin-bottom:10px;text-transform:capitalize}
+.month h3{font-size:17px;margin-bottom:10px}
 .g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
 .dow{font-size:13px;color:var(--soft);padding-bottom:4px}
 .day{aspect-ratio:1;border:0;background:none;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;border-radius:0}
@@ -85,7 +90,11 @@ h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:700;line-height:
 .loc svg{width:100%;height:auto}
 footer{background:var(--pine);color:#fff}
 footer h2{font-size:clamp(28px,4vw,46px);margin-bottom:10px}
-@media(max-width:860px){.book{grid-template-columns:1fr}.panel{position:static}.cal{max-height:none}.loc{grid-template-columns:1fr}.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic .big{grid-column:span 2;grid-row:span 1}}
+.calnav{display:none}
+@media(max-width:600px){.tabs .tx{display:none}}
+@media(max-width:860px){.book{grid-template-columns:1fr}.panel{position:static}.cal{max-height:none;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:0;scrollbar-width:none}.cal::-webkit-scrollbar{display:none}.month{flex:0 0 100%;scroll-snap-align:start;padding:0 2px}.month h3{display:none}.calnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.calnav span{font-family:Unbounded,sans-serif;font-weight:700;font-size:18px}.calnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}}
+@media(max-width:600px){.chips{gap:8px;margin-top:-22px}.chip{padding:9px 14px;font-size:14px}.tabs{display:grid;grid-template-columns:1fr 1fr;max-width:480px}.tabs button{font-size:14px;padding:10px 8px}.mosaic{grid-auto-rows:150px}.panel{padding:20px}.wafab{bottom:max(14px,env(safe-area-inset-bottom,0px))}}
+@media(max-width:860px){.loc{grid-template-columns:1fr}.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic .big{grid-column:span 2;grid-row:span 1}}
 @media(prefers-reduced-motion:reduce){.wave{animation:none!important}.mosaic img{transition:none}}
 .wafab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;text-decoration:none;font:600 16px Inter,sans-serif;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .wafab svg{width:28px;height:28px}
@@ -94,6 +103,8 @@ footer h2{font-size:clamp(28px,4vw,46px);margin-bottom:10px}
 .wave{animation:sway 6s ease-in-out infinite alternate}
 @keyframes sway{to{transform:translateX(-40px)}}
 </style>
+</head>
+<body>
 
 <header class="hero">
   <div class="top"><div class="logo">Alquileres<span>Gesell</span></div><a class="pill" href="#reservar">Ver fechas</a></div>
@@ -112,14 +123,14 @@ footer h2{font-size:clamp(28px,4vw,46px);margin-bottom:10px}
       <path d="M40 275q30-12 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0" opacity=".6"/></g>
     <path d="M0 300C200 270 380 290 560 300S900 330 1100 296 1360 290 1440 300V420H0Z" fill="#f5d6a1"/>
     <path d="M0 340C240 300 420 330 640 345S1000 360 1440 330V420H0Z" fill="#ecc386"/>
-    <g id="house" transform="translate(300 300)"><rect x="-70" y="-80" width="140" height="80" fill="#fff8ef"/><path d="M-86-78 0-140 86-78Z" fill="#ff6a3d"/><rect x="-56" y="-60" width="34" height="30" fill="#2bb6c2"/><rect x="22" y="-60" width="34" height="30" fill="#2bb6c2"/><rect x="-14" y="-44" width="28" height="44" fill="#8a5a3c"/><rect x="-70" y="-6" width="140" height="6" fill="#e3d4c2"/></g>
-    <use href="#pine" transform="translate(140 330) scale(1.15)"/><use href="#pine" transform="translate(470 318) scale(.9)"/><use href="#pine" transform="translate(560 336) scale(1.25)"/><use href="#pine" transform="translate(60 360) scale(.8)"/><use href="#pine" transform="translate(1340 346) scale(1.1)"/><use href="#pine" transform="translate(1250 360) scale(.75)"/>
-    <g transform="translate(900 360)"><path d="M0 0V-70" stroke="#10202e" stroke-width="4"/><path d="M-60-60Q0-110 60-60Z" fill="#ff6a3d"/><path d="M-20-60Q0-110 20-60Z" fill="#fff8ef"/></g>
+    <g id="house" transform="translate(600 300)"><rect x="-70" y="-80" width="140" height="80" fill="#fff8ef"/><path d="M-86-78 0-140 86-78Z" fill="#ff6a3d"/><rect x="-56" y="-60" width="34" height="30" fill="#2bb6c2"/><rect x="22" y="-60" width="34" height="30" fill="#2bb6c2"/><rect x="-14" y="-44" width="28" height="44" fill="#8a5a3c"/><rect x="-70" y="-6" width="140" height="6" fill="#e3d4c2"/></g>
+    <use href="#pine" transform="translate(140 330) scale(1.15)"/><use href="#pine" transform="translate(470 318) scale(.9)"/><use href="#pine" transform="translate(760 336) scale(1.15)"/><use href="#pine" transform="translate(380 340) scale(1.2)"/><use href="#pine" transform="translate(60 360) scale(.8)"/><use href="#pine" transform="translate(1340 346) scale(1.1)"/><use href="#pine" transform="translate(1250 360) scale(.75)"/>
+    <g transform="translate(940 360)"><path d="M0 0V-70" stroke="#10202e" stroke-width="4"/><path d="M-60-60Q0-110 60-60Z" fill="#ff6a3d"/><path d="M-20-60Q0-110 20-60Z" fill="#fff8ef"/></g>
   </svg>
 </header>
 
 <div class="chips" id="chips"></div>
-<div class="tabs" role="tablist" id="tabs"><button role="tab" data-c="arriba">Casa de arriba · 7 personas</button><button role="tab" data-c="abajo">Casa de abajo · 5 personas</button></div>
+<div class="tabs" role="tablist" id="tabs"><button role="tab" data-c="arriba">Casa de arriba<span class="tx"> · 7 personas</span></button><button role="tab" data-c="abajo">Casa de abajo<span class="tx"> · 5 personas</span></button></div>
 
 <section class="band" id="fotos"><div class="wrap">
   <div class="head"><h2 id="tFotos">Conocé la casa</h2><p>Tocá una foto para verla grande.</p></div>
@@ -134,7 +145,7 @@ footer h2{font-size:clamp(28px,4vw,46px);margin-bottom:10px}
 <section class="band" id="reservar" style="background:var(--card)"><div class="wrap">
   <div class="head"><h2 id="tFechas">Elegí tus fechas</h2><p>Tocá el día de llegada y después el de salida. Los días tachados ya están ocupados.</p></div>
   <div class="book">
-    <div><div class="cal" id="cal"></div>
+    <div><div class="calnav"><button id="cPrev" aria-label="Mes anterior">←</button><span id="cMes"></span><button id="cNext" aria-label="Mes siguiente">→</button></div><div class="cal" id="cal"></div>
       <div class="legend"><span><i style="background:var(--coral)"></i>Tu selección</span><span><i style="background:var(--off)"></i>Ocupado o pasado</span></div></div>
     <aside class="panel">
       <h3>Tu estadía</h3>
@@ -227,7 +238,7 @@ function render(){
   for(let i=0;i<12;i++){
     const m=new Date(today.getFullYear(),today.getMonth()+i,1);
     const off=(m.getDay()+6)%7,days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
-    h+=`<div class="month"><h3>${m.toLocaleDateString('es-AR',{month:'long',year:'numeric'})}</h3><div class="g7">${['L','M','M','J','V','S','D'].map(x=>`<span class="dow">${x}</span>`).join('')}${'<span></span>'.repeat(off)}`;
+    h+=`<div class="month"><h3>${(t=>t[0].toUpperCase()+t.slice(1))(m.toLocaleDateString('es-AR',{month:'long',year:'numeric'}))}</h3><div class="g7">${['L','M','M','J','V','S','D'].map(x=>`<span class="dow">${x}</span>`).join('')}${'<span></span>'.repeat(off)}`;
     for(let d=1;d<=days;d++){
       const dt=new Date(m.getFullYear(),m.getMonth(),d),k=key(dt),past=dt<today,b=busy.has(k);
       let c='day'+(b?' busy':'');
@@ -238,14 +249,19 @@ function render(){
     }
     h+='</div></div>';
   }
-  cal.innerHTML=h;update();
+  cal.innerHTML=h;update();setMes();
 }
+const mesN=()=>Math.round(cal.scrollLeft/Math.max(1,cal.clientWidth));
+function setMes(){const m=cal.querySelectorAll('.month h3')[mesN()];if(m)document.getElementById('cMes').textContent=m.textContent}
+cal.addEventListener('scroll',()=>requestAnimationFrame(setMes));
+const goMes=d=>cal.scrollTo({left:(mesN()+d)*cal.clientWidth,behavior:'smooth'});
+document.getElementById('cPrev').onclick=()=>goMes(-1);document.getElementById('cNext').onclick=()=>goMes(1);
 function free(a,b){for(let d=new Date(a);d<b;d.setDate(d.getDate()+1))if(busy.has(key(d)))return false;return true}
 cal.addEventListener('click',e=>{
   const t=e.target.closest('.day');if(!t||t.disabled)return;
   const d=parse(t.dataset.k);
   if(!ini||fin||d<=ini){ini=d;fin=null}else if(free(ini,d))fin=d;else{ini=d;fin=null}
-  const top=cal.scrollTop;render();cal.scrollTop=top;
+  const top=cal.scrollTop,left=cal.scrollLeft;render();cal.scrollTop=top;cal.scrollLeft=left;setMes();
 });
 const sel=document.getElementById('guests'),cs=document.getElementById('casa');
 sel.onchange=update;
@@ -280,3 +296,5 @@ function update(){
 pick('arriba');
 }
 </script>
+</body>
+</html>
