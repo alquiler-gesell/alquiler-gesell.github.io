@@ -1,0 +1,282 @@
+<title>Alquileres Gesell</title>
+<meta name="claude:search" content="Página de alquiler temporario de dos casas en Villa Gesell, para 7 y 5 personas, a dos cuadras de la playa. Portada ilustrada con mar, médanos y pinos, mosaico de fotos con marca de agua que se agrandan al tocarlas, comodidades y un calendario de todo el año para elegir llegada y salida, como en Airbnb.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: casa de veraneo, alegre y luminosa
+   IDEA postal de Villa Gesell: médanos, pinos y mar al atardecer
+   PICTURE escena ilustrada a sangre (cielo, sol, mar, médanos, pinos y la casa) como portada
+   COLOUR blanco, tinta azul noche, coral atardecer #ff6a3d, turquesa #0fa3b1, pino #1d5b4f
+   TYPE Unbounded + Inter
+   LAYOUT título en el cielo arriba a la izquierda, escena abajo; teléfono igual, escena más baja */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1620);--ink:light-dark(#10202e,#eef4f7);--soft:light-dark(#566573,#9db0bd);--coral:#ff6a3d;--tq:light-dark(#0b8f9c,#3cc6d3);--pine:#1d5b4f;--card:light-dark(#fff6ef,#14222e);--line:light-dark(#e6e1dc,#22323f);--off:light-dark(#c9cfd4,#3d4f5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0}
+.band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#ffd7b0,#ffb08a 45%,#ff8f6b);color:#10202e;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));position:relative;z-index:2}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.logo span{color:#fff;background:#10202e;padding:3px 8px;border-radius:6px;margin-left:4px}
+.top a.pill{background:#10202e;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px}
+.htext{position:relative;z-index:2;padding:clamp(28px,5vw,60px) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));max-width:1280px;margin:0 auto}
+.hero h1{font-size:clamp(36px,6.2vw,80px);max-width:12ch}
+.hero p{font-size:clamp(17px,1.8vw,20px);max-width:34ch;margin:16px 0 22px}
+.scene{display:block;width:100%;height:clamp(220px,34vw,420px);margin-top:-40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--coral);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dark{background:#10202e}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:-28px;position:relative;z-index:3;padding-inline:16px}
+.chip{background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:12px 20px;font-weight:600;box-shadow:0 6px 18px rgba(16,32,46,.08);white-space:nowrap}
+.chip b{font-family:Unbounded,sans-serif;color:var(--coral);margin-right:6px}
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:26px auto 0;padding-inline:16px}
+.tabs button{font:600 15px Inter,sans-serif;padding:12px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:46px}
+.tabs button[aria-selected=true]{background:#10202e;color:#fff;border-color:#10202e}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.head h2{font-size:clamp(28px,4vw,46px)}
+.head p{margin:0;color:var(--soft);max-width:44ch}
+.mosaic{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(130px,16vw,210px);gap:10px}
+.mosaic button{padding:0;border:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--card);position:relative}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.mosaic button:hover img{transform:scale(1.04)}
+.mosaic button span{position:absolute;left:10px;bottom:10px;background:rgba(16,32,46,.72);color:#fff;font-size:13px;padding:4px 10px;border-radius:999px}
+.mosaic .big{grid-column:span 2;grid-row:span 2}.mosaic .tall{grid-row:span 2}
+.lb{position:fixed;inset:0;background:rgba(8,16,24,.92);display:grid;place-items:center;z-index:50;padding:16px}
+.lb img{max-height:82vh;max-width:min(1100px,100%);border-radius:12px}
+.lb p{color:#fff;text-align:center;margin:10px 0 0}
+.lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb .x{top:max(16px,env(safe-area-inset-top,0px));right:16px}.lb .p{left:12px;top:50%}.lb .n{right:12px;top:50%}
+.amen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.am{background:var(--card);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:flex-start}
+.am svg{flex:0 0 40px;width:40px;height:40px}
+.am b{display:block}.am small{color:var(--soft);font-size:14px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:30px;align-items:start}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px 28px;max-height:700px;overflow-y:auto;padding:4px 8px 4px 2px}
+.month h3{font-size:17px;margin-bottom:10px;text-transform:capitalize}
+.g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.dow{font-size:13px;color:var(--soft);padding-bottom:4px}
+.day{aspect-ratio:1;border:0;background:none;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;border-radius:0}
+.day:hover:not([disabled]){box-shadow:inset 0 0 0 2px var(--ink);border-radius:50%}
+.day[disabled]{color:var(--off);cursor:default}
+.day.busy{text-decoration:line-through}
+.day.in{background:color-mix(in srgb,var(--coral) 16%,transparent)}
+.day.start,.day.end{background:var(--coral);color:#fff;border-radius:50%}
+.day.start.rng{border-radius:50% 0 0 50%}.day.end.rng{border-radius:0 50% 50% 0}
+.panel{position:sticky;top:16px;border-radius:22px;padding:24px;background:#10202e;color:#fff}
+.panel h3{font-size:22px;margin-bottom:16px}
+.r2{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.08);border-radius:14px;margin-bottom:12px}
+.r2 div{padding:10px 14px}.r2 div+div{border-left:1px solid rgba(255,255,255,.15)}
+.r2 label,.fld label{display:block;font-size:13px;color:#b9c6cf;font-weight:500}
+.r2 output{font-weight:600;white-space:nowrap}
+.fld{margin-bottom:14px}
+.fld select{width:100%;font:16px Inter,sans-serif;padding:11px;border-radius:12px;border:0;background:rgba(255,255,255,.08);color:#fff}
+.fld option{color:#10202e}
+.sum{color:#d5dee4;font-size:15px;margin:0 0 14px}
+.panel .btn{width:100%}
+.panel .btn[aria-disabled]{opacity:.45;cursor:not-allowed}
+.clr{background:none;border:0;color:#ffb39b;font:600 14px Inter,sans-serif;cursor:pointer;margin-top:10px;padding:6px 0}
+.note{font-size:13px;color:#9fb0bc;margin:8px 0 0}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:14px}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.loc{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+.loc svg{width:100%;height:auto}
+footer{background:var(--pine);color:#fff}
+footer h2{font-size:clamp(28px,4vw,46px);margin-bottom:10px}
+@media(max-width:860px){.book{grid-template-columns:1fr}.panel{position:static}.cal{max-height:none}.loc{grid-template-columns:1fr}.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic .big{grid-column:span 2;grid-row:span 1}}
+@media(prefers-reduced-motion:reduce){.wave{animation:none!important}.mosaic img{transition:none}}
+.wafab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;text-decoration:none;font:600 16px Inter,sans-serif;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.wafab svg{width:28px;height:28px}
+.wafab:hover{background:#1ebe5b}
+@media(max-width:600px){.wafab span{display:none}.wafab{padding:14px}}
+.wave{animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(-40px)}}
+</style>
+
+<header class="hero">
+  <div class="top"><div class="logo">Alquileres<span>Gesell</span></div><a class="pill" href="#reservar">Ver fechas</a></div>
+  <div class="htext">
+    <h1>Veraneá a 2 cuadras del mar</h1>
+    <p>Dos casas en Villa Gesell, para 7 y para 5 personas, sobre la avenida principal y cerca del centro.</p>
+    <a class="btn dark" href="#reservar">Elegir fechas</a>
+  </div>
+  <svg class="scene" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bb6c2"/><stop offset="1" stop-color="#0b7f8c"/></linearGradient>
+    <g id="pine"><rect x="-5" y="-10" width="10" height="40" fill="#5b3a29"/><path d="M0-120 40-40H-40Z M0-90 48-10H-48Z M0-60 56 18H-56Z" fill="#1d5b4f"/><path d="M0-120 40-40H0Z M0-90 48-10H0Z M0-60 56 18H0Z" fill="#164a40"/></g></defs>
+    <circle cx="1080" cy="150" r="90" fill="#fff1c9"/><circle cx="1080" cy="150" r="130" fill="#fff1c9" opacity=".25"/>
+    <rect y="210" width="1440" height="120" fill="url(#sea)"/>
+    <g class="wave" fill="none" stroke="#bff1f4" stroke-width="4" stroke-linecap="round" opacity=".8">
+      <path d="M0 240q30-12 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0"/>
+      <path d="M40 275q30-12 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0" opacity=".6"/></g>
+    <path d="M0 300C200 270 380 290 560 300S900 330 1100 296 1360 290 1440 300V420H0Z" fill="#f5d6a1"/>
+    <path d="M0 340C240 300 420 330 640 345S1000 360 1440 330V420H0Z" fill="#ecc386"/>
+    <g id="house" transform="translate(300 300)"><rect x="-70" y="-80" width="140" height="80" fill="#fff8ef"/><path d="M-86-78 0-140 86-78Z" fill="#ff6a3d"/><rect x="-56" y="-60" width="34" height="30" fill="#2bb6c2"/><rect x="22" y="-60" width="34" height="30" fill="#2bb6c2"/><rect x="-14" y="-44" width="28" height="44" fill="#8a5a3c"/><rect x="-70" y="-6" width="140" height="6" fill="#e3d4c2"/></g>
+    <use href="#pine" transform="translate(140 330) scale(1.15)"/><use href="#pine" transform="translate(470 318) scale(.9)"/><use href="#pine" transform="translate(560 336) scale(1.25)"/><use href="#pine" transform="translate(60 360) scale(.8)"/><use href="#pine" transform="translate(1340 346) scale(1.1)"/><use href="#pine" transform="translate(1250 360) scale(.75)"/>
+    <g transform="translate(900 360)"><path d="M0 0V-70" stroke="#10202e" stroke-width="4"/><path d="M-60-60Q0-110 60-60Z" fill="#ff6a3d"/><path d="M-20-60Q0-110 20-60Z" fill="#fff8ef"/></g>
+  </svg>
+</header>
+
+<div class="chips" id="chips"></div>
+<div class="tabs" role="tablist" id="tabs"><button role="tab" data-c="arriba">Casa de arriba · 7 personas</button><button role="tab" data-c="abajo">Casa de abajo · 5 personas</button></div>
+
+<section class="band" id="fotos"><div class="wrap">
+  <div class="head"><h2 id="tFotos">Conocé la casa</h2><p>Tocá una foto para verla grande.</p></div>
+  <div class="mosaic" id="mosaic"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Comodidades</h2></div>
+  <div class="amen" id="amen"></div>
+</div></section>
+
+<section class="band" id="reservar" style="background:var(--card)"><div class="wrap">
+  <div class="head"><h2 id="tFechas">Elegí tus fechas</h2><p>Tocá el día de llegada y después el de salida. Los días tachados ya están ocupados.</p></div>
+  <div class="book">
+    <div><div class="cal" id="cal"></div>
+      <div class="legend"><span><i style="background:var(--coral)"></i>Tu selección</span><span><i style="background:var(--off)"></i>Ocupado o pasado</span></div></div>
+    <aside class="panel">
+      <h3>Tu estadía</h3>
+      <div class="fld"><label for="casa">Casa</label><select id="casa"><option value="arriba">Casa de arriba (hasta 7)</option><option value="abajo">Casa de abajo (hasta 5)</option></select></div>
+      <div class="r2"><div><label>Llegada</label><output id="oIn">Elegí</output></div><div><label>Salida</label><output id="oOut">Elegí</output></div></div>
+      <div class="fld"><label for="guests">Personas</label><select id="guests"></select></div>
+      <p class="sum" id="sum">Seleccioná las fechas en el calendario.</p>
+      <a class="btn" id="wa" aria-disabled="true">Consultar por WhatsApp</a>
+      <button class="clr" id="clear">Borrar fechas</button>
+      <p class="note" id="waNote"></p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap loc">
+  <div><h2 style="font-size:clamp(28px,4vw,46px);margin-bottom:12px">Todo a mano</h2><p style="color:var(--soft);margin:0">Sobre la avenida principal de Villa Gesell, cerca del centro, los restaurantes y los comercios. La playa queda a 2 cuadras: se va caminando con la reposera.</p></div>
+  <svg viewBox="0 0 520 150" role="img" aria-label="De la casa a la playa, 2 cuadras caminando">
+    <path d="M60 80H460" stroke="var(--off)" stroke-width="4" stroke-dasharray="10 9"/>
+    <circle cx="60" cy="80" r="34" fill="#ff6a3d"/><path d="M42 84 60 66 78 84V98H42Z" fill="#fff"/>
+    <circle cx="260" cy="80" r="10" fill="var(--ink)"/><text x="260" y="130" text-anchor="middle" font-size="15" fill="var(--soft)" font-family="Inter">1 cuadra</text>
+    <circle cx="460" cy="80" r="34" fill="#0fa3b1"/><path d="M436 86q8-8 16 0t16 0 16 0" stroke="#fff" stroke-width="4" fill="none"/>
+    <text x="60" y="140" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)" font-family="Inter">Casa</text>
+    <text x="460" y="140" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)" font-family="Inter">Playa</text>
+  </svg>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <h2>¿Venís a Gesell en 2027?</h2>
+  <p style="max-width:48ch">Escribinos con tus fechas y te pasamos el precio y la disponibilidad.</p>
+  <a class="btn" href="#reservar">Elegir fechas</a> <a class="btn" style="background:#25d366;margin-left:8px" href="https://wa.me/5491157431333?text=Hola!%20Quiero%20consultar%20por%20las%20casas%20de%20Alquileres%20Gesell.">WhatsApp 11 5743-1333</a>
+  <p style="font-size:13px;opacity:.75;margin-top:30px">© Titonoga · Alquileres Gesell. Fotos protegidas.</p>
+</div></footer>
+
+<a class="wafab" href="https://wa.me/5491157431333?text=Hola!%20Quiero%20consultar%20por%20las%20casas%20de%20Alquileres%20Gesell." aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5l-.6-.4Z"/></svg><span>WhatsApp</span></a>
+
+<div class="lb" id="lb" hidden><button class="x" aria-label="Cerrar">✕</button><button class="p" aria-label="Anterior">←</button><figure style="margin:0"><img id="lbImg" alt=""><p id="lbCap"></p></figure><button class="n" aria-label="Siguiente">→</button></div>
+
+<script>
+{
+// ====== DATOS PARA EDITAR ======
+const WHATSAPP = "5491157431333";            // número con código de país, sin + ni espacios. Ej: 5491112345678
+const OCUPADOS = {             // rangos ocupados [desde, hasta] inclusive, AAAA-MM-DD
+  arriba: [ /* ["2027-01-10","2027-01-20"], */ ],
+  abajo:  [ ],
+};
+// ===============================
+
+const CASAS={
+ arriba:{nombre:'Casa de arriba',max:7,chips:[['7','personas'],['2','dormitorios'],['1','baño'],['2','cuadras al mar']],
+  fotos:[["living-comedor","Living comedor","big"],["balcon","Balcón terraza",""],["cocina","Cocina",""],["dormitorio-cuchetas","Dormitorio con cuchetas","tall"],["dormitorio-principal","Dormitorio matrimonial",""],["bano","Baño","tall"],["dormitorio-ventana","Segundo dormitorio",""],["pasillo","Pasillo","tall"],["lavadero","Lavadero","tall"]],
+  am:[["parrilla","Parrilla","Para los asados de verano"],["wifi","Wifi","Conexión en toda la casa"],["alarma","Alarma de seguridad","Para dormir y salir tranquilos"],["balcon","Balcón terraza","Con mesa y sillas al sol"],["cocina","Cocina equipada","Horno, anafe, heladera y microondas"],["living","Living comedor","Mesa para todos y TV"],["cama","Dormitorio matrimonial","Cama doble con mesas de luz"],["cucheta","Dormitorio con cuchetas","Camas para el resto del grupo"],["lavadero","Lavadero","Pileta para lavar ropa"]]},
+ abajo:{nombre:'Casa de abajo',max:5,chips:[['5','personas'],['1','dormitorio'],['1','baño'],['2','cuadras al mar']],
+  fotos:[["b-patio","Patio con parrilla","big"],["b-dormitorio2","Dormitorio matrimonial","tall"],["b-cocina","Cocina","tall"],["b-parrilla","Parrilla de ladrillo","tall"],["b-bano","Baño","tall"],["b-dormitorio","Dormitorio","tall"],["b-cocina2","Cocina equipada","tall"]],
+  am:[["parrilla","Parrilla","De ladrillo, en el patio"],["wifi","Wifi","Conexión en toda la casa"],["alarma","Alarma de seguridad","Para dormir y salir tranquilos"],["balcon","Patio","Con mesa y sillas al aire libre"],["cocina","Cocina equipada","Horno, anafe, heladera y microondas"],["cama","Dormitorio matrimonial","Cama doble con mesas de luz"]]}
+};
+let casa='arriba',fotos=CASAS.arriba.fotos;
+const mo=document.getElementById('mosaic');
+const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap');let cur=0;
+const show=i=>{cur=(i+fotos.length)%fotos.length;li.src=`img/${fotos[cur][0]}.jpg`;li.alt=lc.textContent=fotos[cur][1];lb.hidden=false};
+mo.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+lb.querySelector('.x').onclick=()=>lb.hidden=true;lb.querySelector('.p').onclick=()=>show(cur-1);lb.querySelector('.n').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.hidden=true});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+document.addEventListener('contextmenu',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
+
+const ic={
+ parrilla:'<rect x="6" y="14" width="28" height="6" rx="3" fill="#ff6a3d"/><path d="M10 20 7 34M30 20l3 14M20 20v14" stroke="currentColor" stroke-width="2.5"/><path d="M13 10q2-4 0-7M20 10q2-4 0-7M27 10q2-4 0-7" stroke="#ff6a3d" stroke-width="2.5" fill="none"/>',
+ wifi:'<path d="M5 15a21 21 0 0 1 30 0M10 21a13 13 0 0 1 20 0M15 27a6 6 0 0 1 10 0" stroke="#0fa3b1" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="32" r="2.5" fill="#0fa3b1"/>',
+ balcon:'<circle cx="28" cy="10" r="5" fill="#ff6a3d"/><path d="M4 22h32M8 22v14M16 22v14M24 22v14M32 22v14M4 36h32" stroke="currentColor" stroke-width="2.5"/>',
+ cocina:'<rect x="7" y="8" width="26" height="28" rx="3" stroke="currentColor" stroke-width="2.5" fill="none"/><circle cx="15" cy="15" r="3" fill="#ff6a3d"/><circle cx="25" cy="15" r="3" fill="#ff6a3d"/><rect x="12" y="23" width="16" height="9" rx="1.5" fill="#0fa3b1"/>',
+ living:'<rect x="5" y="17" width="30" height="12" rx="4" fill="#0fa3b1"/><path d="M5 17v-4a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v4M9 29v5M31 29v5" stroke="currentColor" stroke-width="2.5" fill="none"/>',
+ cama:'<rect x="4" y="18" width="32" height="10" rx="2" fill="#ff6a3d"/><rect x="8" y="12" width="10" height="6" rx="2" fill="currentColor"/><path d="M4 12v22M36 22v12" stroke="currentColor" stroke-width="2.5"/>',
+ cucheta:'<path d="M8 4v32M32 4v32" stroke="currentColor" stroke-width="2.5"/><rect x="8" y="10" width="24" height="6" fill="#0fa3b1"/><rect x="8" y="26" width="24" height="6" fill="#ff6a3d"/>',
+ alarma:'<path d="M20 4 34 9v10c0 9-6 15-14 18C12 34 6 28 6 19V9Z" fill="#0fa3b1"/><path d="M14 20l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ lavadero:'<rect x="6" y="18" width="28" height="14" rx="2" fill="#0fa3b1"/><path d="M20 18V8h8v4" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M28 14v2" stroke="#0fa3b1" stroke-width="2.5"/>'
+};
+
+
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let busy=new Set();
+function setBusy(){busy=new Set();(OCUPADOS[casa]||[]).forEach(([a,b])=>{for(let d=parse(a);d<=parse(b);d.setDate(d.getDate()+1))busy.add(key(d))})}
+const fmt=d=>d.toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'});
+let ini=null,fin=null;
+const cal=document.getElementById('cal');
+function render(){
+  let h='';
+  for(let i=0;i<12;i++){
+    const m=new Date(today.getFullYear(),today.getMonth()+i,1);
+    const off=(m.getDay()+6)%7,days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+    h+=`<div class="month"><h3>${m.toLocaleDateString('es-AR',{month:'long',year:'numeric'})}</h3><div class="g7">${['L','M','M','J','V','S','D'].map(x=>`<span class="dow">${x}</span>`).join('')}${'<span></span>'.repeat(off)}`;
+    for(let d=1;d<=days;d++){
+      const dt=new Date(m.getFullYear(),m.getMonth(),d),k=key(dt),past=dt<today,b=busy.has(k);
+      let c='day'+(b?' busy':'');
+      if(ini&&k===key(ini))c+=' start'+(fin?' rng':'');
+      if(fin&&k===key(fin))c+=' end rng';
+      if(ini&&fin&&dt>ini&&dt<fin)c+=' in';
+      h+=`<button class="${c}" data-k="${k}" ${past||b?'disabled':''} aria-label="${dt.toLocaleDateString('es-AR',{day:'numeric',month:'long'})}">${d}</button>`;
+    }
+    h+='</div></div>';
+  }
+  cal.innerHTML=h;update();
+}
+function free(a,b){for(let d=new Date(a);d<b;d.setDate(d.getDate()+1))if(busy.has(key(d)))return false;return true}
+cal.addEventListener('click',e=>{
+  const t=e.target.closest('.day');if(!t||t.disabled)return;
+  const d=parse(t.dataset.k);
+  if(!ini||fin||d<=ini){ini=d;fin=null}else if(free(ini,d))fin=d;else{ini=d;fin=null}
+  const top=cal.scrollTop;render();cal.scrollTop=top;
+});
+const sel=document.getElementById('guests'),cs=document.getElementById('casa');
+sel.onchange=update;
+function pick(c){
+  casa=c;const C=CASAS[c];fotos=C.fotos;ini=fin=null;setBusy();
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===c));
+  cs.value=c;
+  document.getElementById('chips').innerHTML=C.chips.map(([a,b])=>`<div class="chip"><b>${a}</b>${b}</div>`).join('');
+  document.getElementById('tFotos').textContent='Conocé la '+C.nombre.toLowerCase();
+  document.getElementById('tFechas').textContent='Fechas de la '+C.nombre.toLowerCase();
+  mo.innerHTML=fotos.map(([f,t,k],i)=>`<button class="${k}" data-i="${i}"><img src="img/${f}.jpg" alt="${t}" loading="lazy" draggable="false"><span>${t}</span></button>`).join('');
+  document.getElementById('amen').innerHTML=C.am.map(([k,t,s])=>`<div class="am"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[k]}</svg><div><b>${t}</b><small>${s}</small></div></div>`).join('');
+  sel.innerHTML=Array.from({length:C.max},(_,i)=>`<option ${i===C.max-1?'selected':''}>${i+1}</option>`).join('');
+  render();
+}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.c)});
+cs.onchange=()=>pick(cs.value);
+document.getElementById('clear').onclick=()=>{ini=fin=null;render()};
+const wa=document.getElementById('wa'),note=document.getElementById('waNote');
+function update(){
+  document.getElementById('oIn').textContent=ini?fmt(ini):'Elegí';
+  document.getElementById('oOut').textContent=fin?fmt(fin):'Elegí';
+  const s=document.getElementById('sum'),p=sel.value;
+  if(ini&&fin){const n=Math.round((fin-ini)/864e5);s.textContent=`${n} ${n===1?'noche':'noches'} para ${p} ${p==='1'?'persona':'personas'}. Precio a consultar.`}
+  else s.textContent=ini?'Ahora elegí el día de salida.':'Seleccioná las fechas en el calendario.';
+  if(ini&&fin&&WHATSAPP){
+    const msg=`Hola! Quiero consultar por la ${CASAS[casa].nombre} de Alquileres Gesell del ${ini.toLocaleDateString('es-AR')} al ${fin.toLocaleDateString('es-AR')} para ${p} personas.`;
+    wa.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;wa.removeAttribute('aria-disabled');
+  }else{wa.removeAttribute('href');wa.setAttribute('aria-disabled','true')}
+  note.textContent=WHATSAPP?(ini&&fin?'WhatsApp: 11 5743-1333':'Elegí las fechas para consultar. WhatsApp: 11 5743-1333'):'El número de contacto se agrega en breve.';
+}
+pick('arriba');
+}
+</script>
