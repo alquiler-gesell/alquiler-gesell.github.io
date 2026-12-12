@@ -1,6 +1,6 @@
 # Alquileres Gesell
 
-Página de alquiler de las dos casas en Villa Gesell (casa de arriba para 7 personas, casa de abajo para 5), a 2 cuadras de la playa.
+Página de alquiler de las dos casas en Villa Gesell (una para 7 personas y otra para 5), a 2 cuadras de la playa.
 
 - `index.html`: la página completa (fotos, comodidades, calendario anual y botón de WhatsApp).
 - `img/`: fotos con marca de agua Titonoga.
